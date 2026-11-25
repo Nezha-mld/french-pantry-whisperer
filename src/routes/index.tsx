@@ -49,7 +49,7 @@ function Index() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ingredients.trim()) return toast.error("Indiquez au moins un ingrédient.");
+    if (!ingredients.trim()) { toast.error("Indiquez au moins un ingrédient."); return; }
     setLoading(true);
     try {
       const diet = [...diets, allergies && `Allergies/restrictions : ${allergies}`].filter(Boolean).join(", ");
@@ -69,7 +69,7 @@ function Index() {
       const ing = r.ingredients.find((i) => i.name.toLowerCase() === m.toLowerCase());
       return ing ? `${ing.name} — ${ing.quantity}` : m;
     });
-    if (!items.length) return toast.success("Vous avez déjà tout ce qu'il faut !");
+    if (!items.length) { toast.success("Vous avez déjà tout ce qu'il faut !"); return; }
     setShopping((prev) => [...prev, ...items.filter((i) => !prev.some((p) => p.item === i)).map((item) => ({ item, done: false }))]);
     setSelected(null);
     toast.success("Liste de courses mise à jour");
